@@ -1,0 +1,51 @@
+{
+  "manifestVersion": 1,
+  "packageName": "easy-codex",
+  "bootstrapSkill": {
+    "name": "using-easy-codex",
+    "path": "skills/using-easy-codex/SKILL.md"
+  },
+  "skillsDir": "skills",
+  "skillFileName": "SKILL.md",
+  "skills": [
+    {
+      "name": "using-easy-codex",
+      "path": "skills/using-easy-codex/SKILL.md",
+      "purpose": "把 easy-codex 请求路由到正确的聚焦技能。"
+    },
+    {
+      "name": "easy-codex-spec",
+      "path": "skills/spec/SKILL.md",
+      "purpose": "创建/选择 worktree，在实现前澄清仓库任务并编写可验证的规格说明。"
+    },
+    {
+      "name": "easy-codex-writing-plans",
+      "path": "skills/writing-plans/SKILL.md",
+      "purpose": "在规格 worktree 中把已批准规格说明拆成可执行阶段计划和验证任务。"
+    },
+    {
+      "name": "easy-codex-executing-plans",
+      "path": "skills/executing-plans/SKILL.md",
+      "purpose": "在计划 worktree 中用子代理按已批准且审核已处理的实现计划逐阶段执行、审查、验证、提交和集成预审。"
+    },
+    {
+      "name": "easy-codex-review",
+      "path": "skills/review/SKILL.md",
+      "purpose": "审查计划或本地改动，检查缺陷、回归和验证缺口，并为代码最终审查写入 docs/reviews/ 记录。"
+    },
+    {
+      "name": "easy-codex-ship",
+      "path": "skills/ship/SKILL.md",
+      "purpose": "在 docs/reviews/ 记录代码最终审查通过或风险被接受后准备交付总结、提交信息和 PR 说明。"
+    }
+  ],
+  "install": {
+    "skillPrefix": "easy-codex--",
+    "codexSkillsDir": "~/.codex/skills",
+    "script": "scripts/install.sh",
+    "uninstallScript": "scripts/uninstall.sh"
+  },
+  "validation": {
+    "scriptPath": "scripts/validate-skill-pack.mjs"
+  }
+}

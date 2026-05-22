@@ -1,0 +1,4 @@
+interface:
+  display_name: "使用 Easy Codex"
+  short_description: "路由 easy-codex 仓库任务"
+  default_prompt: "使用 $using-easy-codex 通过 Easy Codex 技能包路由这个请求。"

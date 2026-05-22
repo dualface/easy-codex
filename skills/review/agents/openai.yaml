@@ -1,0 +1,4 @@
+interface:
+  display_name: "Easy Codex 审查"
+  short_description: "审查计划或本地改动"
+  default_prompt: "使用 $easy-codex-review 审查计划或本地改动，检查缺陷、回归和验证缺口。"

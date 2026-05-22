@@ -1,0 +1,4 @@
+interface:
+  display_name: "Easy Codex 规格说明"
+  short_description: "编写仓库任务规格说明"
+  default_prompt: "使用 $easy-codex-spec 为这个仓库任务选择 worktree，澄清范围、验收标准和验证计划。"

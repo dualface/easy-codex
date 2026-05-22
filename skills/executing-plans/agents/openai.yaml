@@ -1,0 +1,4 @@
+interface:
+  display_name: "Easy Codex 执行计划"
+  short_description: "用子代理按计划实现"
+  default_prompt: "使用 $easy-codex-executing-plans 在计划 worktree 中用子代理按已批准且审核已处理的计划逐阶段实现、验证并提交。"

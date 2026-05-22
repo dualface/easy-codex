@@ -1,0 +1,4 @@
+interface:
+  display_name: "Easy Codex 交付"
+  short_description: "准备最终交付"
+  default_prompt: "使用 $easy-codex-ship 在代码最终审查通过或代码审查风险被接受后准备交付总结、验证记录和提交信息。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Easy Codex 实现计划"
+  short_description: "把规格说明拆成实现计划"
+  default_prompt: "使用 $easy-codex-writing-plans 在规格 worktree 中把已批准的规格说明拆成可执行阶段计划。"

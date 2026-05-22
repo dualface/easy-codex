@@ -1,0 +1,24 @@
+{
+  "name": "easy-codex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A compact Codex skill pack for practical repo work.",
+  "scripts": {
+    "validate": "node scripts/validate-skill-pack.mjs"
+  },
+  "exports": {
+    "./manifest": "./easy-codex.manifest.json"
+  },
+  "files": [
+    "README.md",
+    "scripts",
+    "skills",
+    "easy-codex.manifest.json"
+  ],
+  "easyCodex": {
+    "manifest": "./easy-codex.manifest.json",
+    "bootstrapSkill": "using-easy-codex",
+    "skillsDir": "./skills"
+  }
+}
