@@ -164,9 +164,20 @@ assertIncludes(specSkill, "流程状态", "spec: process status section missing"
 assertIncludes(specSkill, "规格批准记录", "spec: approval record missing");
 assertIncludes(specSkill, "下一阶段许可", "spec: next-stage permission missing");
 assertIncludes(specSkill, "后续只能继承，禁止执行后补写或改写", "spec: immutable base rule missing");
+assertIncludes(specSkill, "评估规格规模和预计计划阶段数", "spec: size assessment rule missing");
+assertIncludes(specSkill, "必须建议拆分规格", "spec: split large spec recommendation missing");
+assertIncludes(specSkill, "拆分规格、保留单规格、停止", "spec: split choice options missing");
 assertIncludes(specSkill, "目标已存在且是已注册 git worktree", "spec: existing worktree reuse rule missing");
 assertIncludes(specSkill, "目标已存在但不是已注册 git worktree", "spec: non-worktree directory blocker missing");
 assertIncludes(specSkill, "脏 worktree", "spec: dirty worktree choice rule missing");
+assertIncludes(specSkill, "规格审核子代理用完就关闭", "spec: review subagent close rule missing");
+assertIncludes(specSkill, "读完结果必须立即 `close_agent`", "spec: close_agent call rule missing");
+assertIncludes(specSkill, "派审前先按自检清单补齐常见缺口", "spec: pre-review self-check rule missing");
+assertIncludes(specSkill, "只有会导致不同实现、无法验证完成、违反门禁、数据或兼容风险未定义的问题才算阻塞", "spec: blocking threshold rule missing");
+assertIncludes(specSkill, "非阻塞建议不得阻止进入下一阶段", "spec: non-blocking suggestion rule missing");
+assertIncludes(specSkill, "格式、字段、明显缺漏由控制器自动修正", "spec: automatic obvious fix rule missing");
+assertIncludes(specSkill, "规格阶段的子代理只用于规格文档审核/修正", "spec: document subagent boundary missing");
+assertIncludes(specSkill, "不得跨阶段保留或复用", "spec: no cross-stage document subagent reuse missing");
 
 assertIncludes(writingPlansSkill, "绝对 worktree 路径", "writing-plans: absolute worktree path missing");
 assertIncludes(writingPlansSkill, "相对路径", "writing-plans: relative path blocker missing");
@@ -174,6 +185,9 @@ assertIncludes(writingPlansSkill, "<主项目根>/worktrees/<显示路径名>", 
 assertIncludes(writingPlansSkill, "必须不是 main worktree", "writing-plans: main worktree exclusion missing");
 assertIncludes(writingPlansSkill, "禁止在 main worktree 写入", "writing-plans: main worktree write ban missing");
 assertIncludes(writingPlansSkill, "## 阶段 1", "writing-plans: phase template missing");
+assertIncludes(writingPlansSkill, "## 执行拓扑", "writing-plans: execution topology template missing");
+assertIncludes(writingPlansSkill, "可并行阶段必须满足", "writing-plans: parallel eligibility rule missing");
+assertIncludes(writingPlansSkill, "写集不重叠", "writing-plans: disjoint write-set rule missing");
 assertIncludes(writingPlansSkill, "提交信息", "writing-plans: phase commit message missing");
 assertIncludes(writingPlansSkill, "基准：`<继承规格基准，不可改写>`", "writing-plans: inherited immutable base field missing");
 assertIncludes(writingPlansSkill, "流程状态", "writing-plans: process status section missing");
@@ -181,11 +195,22 @@ assertIncludes(writingPlansSkill, "计划批准记录", "writing-plans: approval
 assertIncludes(writingPlansSkill, "下一阶段许可", "writing-plans: next-stage permission missing");
 assertIncludes(writingPlansSkill, "计划必须继承规格 `基准`，禁止改写", "writing-plans: immutable base inheritance rule missing");
 assertIncludes(writingPlansSkill, "选择开始实现前", "writing-plans: implementation permission writeback missing");
+assertIncludes(writingPlansSkill, "计划审核子代理用完就关闭", "writing-plans: review subagent close rule missing");
+assertIncludes(writingPlansSkill, "读完结果必须立即 `close_agent`", "writing-plans: close_agent call rule missing");
+assertIncludes(writingPlansSkill, "派审前先按自检清单补齐常见缺口", "writing-plans: pre-review self-check rule missing");
+assertIncludes(writingPlansSkill, "只有会导致不同实现、无法验证完成、违反门禁、数据或兼容风险未定义的问题才算阻塞", "writing-plans: blocking threshold rule missing");
+assertIncludes(writingPlansSkill, "非阻塞建议不得阻止进入下一阶段", "writing-plans: non-blocking suggestion rule missing");
+assertIncludes(writingPlansSkill, "格式、字段、明显缺漏由控制器自动修正", "writing-plans: automatic obvious fix rule missing");
+assertIncludes(writingPlansSkill, "计划阶段的子代理只用于计划文档审核/修正", "writing-plans: document subagent boundary missing");
+assertIncludes(writingPlansSkill, "不得跨阶段保留或复用", "writing-plans: no cross-stage document subagent reuse missing");
 
 assertIncludes(executingPlansSkill, "绝对 worktree 路径", "executing-plans: absolute worktree path gate missing");
 assertIncludes(executingPlansSkill, "相对路径直接阻塞", "executing-plans: relative path blocker missing");
 assertIncludes(executingPlansSkill, "<主项目根>/worktrees/<显示路径名>", "executing-plans: canonical worktree path check missing");
 assertIncludes(executingPlansSkill, "不是 main worktree", "executing-plans: main worktree exclusion missing");
+assertIncludes(executingPlansSkill, "机械实现，1-2 文件、阶段清楚：`gpt-5.4-mini` + `medium`", "executing-plans: mini default missing");
+assertIncludes(executingPlansSkill, "常规实现，多文件但边界清楚：`gpt-5.5` + `high`", "executing-plans: standard default must use gpt-5.5");
+assert(!executingPlansSkill.includes("`gpt-5.4`"), "executing-plans: gpt-5.4 default should not be used");
 assertIncludes(executingPlansSkill, "每阶段完成后提交一次", "executing-plans: phase commit summary missing");
 assertIncludes(executingPlansSkill, "未提交禁止进入下一阶段", "executing-plans: phase commit gate missing");
 assertIncludes(executingPlansSkill, "预审有开放问题时禁止进入代码最终审查", "executing-plans: pre-review blocker missing");
@@ -197,9 +222,20 @@ assertIncludes(executingPlansSkill, "任何审查后代码变更，必须重新�
 assertIncludes(executingPlansSkill, "git add", "executing-plans: git add rule missing");
 assertIncludes(executingPlansSkill, "git commit", "executing-plans: git commit rule missing");
 assertIncludes(executingPlansSkill, "子代理禁止提交", "executing-plans: subagent commit ban missing");
+assertIncludes(executingPlansSkill, "只有计划明确并行组且写集不重叠时", "executing-plans: parallel eligibility gate missing");
+assertIncludes(executingPlansSkill, "并行组内每个并行分支使用各自的写代码实现子代理", "executing-plans: parallel implementer rule missing");
+assertIncludes(executingPlansSkill, "并行组缺少写集/依赖/独立验证证据时降级串行", "executing-plans: serial fallback rule missing");
+assertIncludes(executingPlansSkill, "发现同文件或共享生成物冲突时停止并行", "executing-plans: parallel conflict fallback missing");
+assertIncludes(executingPlansSkill, "只有本技能创建的写代码实现子代理可以保留", "executing-plans: only local implementer may stay open rule missing");
+assertIncludes(executingPlansSkill, "规格/计划文档子代理、审核子代理、审查子代理、预审子代理都用完即关闭", "executing-plans: non-implementer close rule missing");
+assertIncludes(executingPlansSkill, "串行执行时写代码实现子代理在整个执行流程中保持打开并复用", "executing-plans: serial implementer reuse rule missing");
+assertIncludes(executingPlansSkill, "每个写代码实现子代理在负责的阶段/分支内保持打开并复用", "executing-plans: branch implementer reuse rule missing");
+assertIncludes(executingPlansSkill, "流程完成或停止时关闭写代码实现子代理", "executing-plans: implementer close at flow end rule missing");
+assertIncludes(executingPlansSkill, "审查和预审子代理返回后，读完结果必须立即 `close_agent`", "executing-plans: reviewer close rule missing");
 
 assertIncludes(implementerPrompt, "git rev-parse --show-toplevel", "implementer prompt: worktree cwd check missing");
 assertIncludes(implementerPrompt, "返回 `BLOCKED`，禁止写入", "implementer prompt: wrong worktree blocker missing");
+assertIncludes(specReviewerPrompt, "必须先 `cd <目标绝对 worktree 路径>`", "spec-reviewer: cd target worktree rule missing");
 for (const [promptName, promptText] of [
   ["spec-reviewer", specReviewerPrompt],
   ["code-quality-reviewer", codeQualityReviewerPrompt],
