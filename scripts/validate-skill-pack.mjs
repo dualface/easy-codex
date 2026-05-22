@@ -124,7 +124,9 @@ for (const entry of skillEntries) {
   assert(skillText.includes("## 用户选择"), `${skillFile}: 用户选择 section missing`);
   assert(skillText.includes("可点击选择可用时必须用控件"), `${skillFile}: clickable choice priority rule missing`);
   assert(skillText.includes("工具不可用时用文本降级"), `${skillFile}: text fallback rule missing`);
-  assert(skillText.includes("禁止要求用户输入编号、关键词或技能名"), `${skillFile}: no-number-keyword-input rule missing`);
+  assert(skillText.includes("给每个选项编号"), `${skillFile}: numbered text choice rule missing`);
+  assert(skillText.includes("要求用户回复编号数字"), `${skillFile}: numeric reply rule missing`);
+  assert(skillText.includes("禁止要求用户输入关键词或技能名"), `${skillFile}: no-keyword-input rule missing`);
   assert(skillText.includes("允许用户直接输入自定义内容"), `${skillFile}: other-input rule missing`);
 
   const agentText = readText(agentFile);
