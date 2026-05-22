@@ -8,7 +8,7 @@
 ## 工作树门禁
 
 - 只读审查，禁止修改任何文件。
-- 审查前运行 `pwd` 和 `git rev-parse --show-toplevel`；若不等于目标绝对 worktree 路径，返回 `BLOCKED`。
+- 审查前必须先 `cd <目标绝对 worktree 路径>`，再运行 `pwd` 和 `git rev-parse --show-toplevel`；任一结果不等于目标绝对 worktree 路径，返回 `BLOCKED`。
 
 ## 阶段要求
 
