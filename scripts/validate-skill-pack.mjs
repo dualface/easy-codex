@@ -122,8 +122,9 @@ for (const entry of skillEntries) {
   assert(typeof frontmatter?.description === "string" && frontmatter.description.length >= 20, `${skillFile}: description too short`);
   assert(skillText.split("\n").length <= 220, `${skillFile}: keep skill body concise`);
   assert(skillText.includes("## 用户选择"), `${skillFile}: 用户选择 section missing`);
-  assert(skillText.includes("必须使用可点击的选择功能"), `${skillFile}: clickable choice rule missing`);
-  assert(skillText.includes("不要绕过选择控件要求用户手动输入"), `${skillFile}: no-manual-input rule missing`);
+  assert(skillText.includes("可点击选择可用时必须用控件"), `${skillFile}: clickable choice priority rule missing`);
+  assert(skillText.includes("工具不可用时用文本降级"), `${skillFile}: text fallback rule missing`);
+  assert(skillText.includes("禁止要求用户输入编号、关键词或技能名"), `${skillFile}: no-number-keyword-input rule missing`);
   assert(skillText.includes("允许用户直接输入自定义内容"), `${skillFile}: other-input rule missing`);
 
   const agentText = readText(agentFile);
