@@ -14,7 +14,7 @@ description: 当用户要求审查计划、本地改动、执行计划后的代�
 
 ## 强制门禁
 
-Easy Codex 流程内的审查，必须在规格/计划字段 `绝对 worktree 路径` 记录的路径内进行；该字段缺失、是相对路径、未通过 `<主项目根>/worktrees/<显示路径名>` realpath 校验、或指向 main worktree 时阻塞。`基准` 缺失、`git rev-parse --verify <基准>^{commit}` 失败、或不是 HEAD 祖先时阻塞，回 `$easy-codex-writing-plans` 补齐。独立只读 review 可在当前 worktree 进行，但禁止任何写入。审查阶段禁止修改源文件、测试、配置或规格；禁止改计划阶段内容。计划审查完成后，只能更新被审计划的 `对抗性审核` / `用户处理决定` 字段记录通过或接受风险。代码最终审查必须写 `docs/reviews/YYYY-MM-DD-<slug>.md`，记录基准、HEAD、结论、接受风险和用户选择。修复问题必须先经选择功能批准，再回 `$easy-codex-writing-plans`、`$easy-codex-executing-plans` 或对应流程。
+Easy Codex 流程内的审查，必须在规格/计划字段 `绝对 worktree 路径` 记录的路径内进行；该字段缺失、是相对路径、未通过 `<主项目根>/<显示路径>` realpath 校验、或指向 main worktree 时阻塞。`基准` 缺失、`git rev-parse --verify <基准>^{commit}` 失败、或不是 HEAD 祖先时阻塞，回 `$easy-codex-writing-plans` 补齐。独立只读 review 可在当前 worktree 进行，但禁止任何写入。审查阶段禁止修改源文件、测试、配置或规格。计划审查只能更新被审计划的 `流程状态` 和 `对抗性审核` / `用户处理决定` 字段，不改阶段内容、范围、文件结构、验证命令或实现步骤。代码最终审查必须写 `docs/reviews/YYYY-MM-DD-<slug>.md`，记录基准、HEAD、结论、接受风险和用户选择。修复问题必须先经选择功能批准，再回 `$easy-codex-writing-plans`、`$easy-codex-executing-plans` 或对应流程。
 
 ## 工作流
 
@@ -32,14 +32,15 @@ Easy Codex 流程内的审查，必须在规格/计划字段 `绝对 worktree �
 - 对照已批准规格，检查计划是否覆盖目标、验收标准和非目标。
 - 检查阶段顺序、依赖、文件路径、命令、预期失败测试、验证和回滚是否可执行。
 - 标出范围漂移、缺失测试、含糊步骤、跨阶段冲突和高风险迁移点。
-- 有问题时提供：回到实现计划、接受风险、停止。计划审查的“接受风险”必须先写入计划，只允许进入 `$easy-codex-executing-plans`，不允许进入 `$easy-codex-ship`。
-- 无问题时先把通过结论写入计划，再提供：开始实现、停止。
+- 有问题时提供：回到实现计划、接受风险、停止。计划审查的“接受风险”必须先写入计划的 `对抗性审核` / `用户处理决定`，并把 `计划批准记录`、`审核状态`、`下一阶段许可` 更新为允许执行；只允许进入 `$easy-codex-executing-plans`，不允许进入 `$easy-codex-ship`。
+- 无问题时先把通过结论写入计划的 `对抗性审核`，并把 `计划批准记录`、`审核状态`、`下一阶段许可` 更新为允许执行，再提供：开始实现、停止。
 
 ## 代码审查
 
 - 对照规格和计划检查 `<基准>..HEAD` 范围内的阶段提交和最终 diff。
 - 检查整体集成：跨阶段冲突、契约不一致、计划外改动、回归风险、验证缺口。
 - 写 `docs/reviews/YYYY-MM-DD-<slug>.md`，包含 `基准`、`HEAD`、结论、接受风险、用户选择、验证缺口。
+- 代码最终审查无论通过、有 findings、还是用户接受风险，都必须先写入或更新匹配当前 `基准` 和当前 `HEAD` 的 `docs/reviews/YYYY-MM-DD-<slug>.md`，再允许进入 `$easy-codex-ship`。
 - 有问题时提供：回到执行计划、接受风险、停止。代码审查的“接受风险”允许进入 `$easy-codex-ship`。
 - 无问题时提供：准备交付、停止。
 

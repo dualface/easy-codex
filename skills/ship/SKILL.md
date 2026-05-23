@@ -14,14 +14,14 @@ description: 当本地改动已通过代码最终审查或用户已接受代码�
 
 ## 强制门禁
 
-必须在规格/计划字段 `绝对 worktree 路径` 记录的路径内交付；该字段缺失、是相对路径、未通过 `<主项目根>/worktrees/<显示路径名>` realpath 校验、或指向 main worktree 时阻塞。`基准` 缺失、`git rev-parse --verify <基准>^{commit}` 失败、或不是 HEAD 祖先时阻塞，返回 `$easy-codex-writing-plans` 补齐。必须读取 `docs/reviews/` 中代码最终审查产物；缺失则返回 `$easy-codex-review`。未经代码最终审查放行且用户未接受代码审查风险时，返回 `$easy-codex-review`。计划审查通过或接受计划风险不能直接交付。交付阶段禁止实现、修 bug、改测试、改规格或改计划。除非检测到明确未提交的本次工作改动并经用户选择，否则不运行 `git add`、`git commit` 或推送。
+必须在规格/计划字段 `绝对 worktree 路径` 记录的路径内交付；该字段缺失、是相对路径、未通过 `<主项目根>/<显示路径>` realpath 校验、或指向 main worktree 时阻塞。`基准` 缺失、`git rev-parse --verify <基准>^{commit}` 失败、或不是 HEAD 祖先时阻塞，返回 `$easy-codex-writing-plans` 补齐。必须读取 `docs/reviews/` 中代码最终审查产物；缺失则返回 `$easy-codex-review`。未经代码最终审查放行且用户未接受代码审查风险时，返回 `$easy-codex-review`。计划审查通过或接受计划风险不能直接交付。交付阶段禁止实现、修 bug、改测试、改规格或改计划。除非检测到明确未提交的本次工作改动并经用户选择，否则不运行 `git add`、`git commit` 或推送。
 
 ## 工作流
 
 1. 读取字段 `绝对 worktree 路径`、`主项目根`、`显示路径` 和 `基准`，用 `realpath` 与 `git worktree list --porcelain` 验证后切入；`git status --short`。
 2. 汇总已提交阶段：`git log <基准>..HEAD`、`git diff --stat <基准>..HEAD`、阶段提交信息。
 3. 只用 `git diff HEAD`、`git diff --cached`、`git ls-files --others --exclude-standard` 检查未提交/未跟踪遗漏。
-4. 读取 `docs/reviews/` 代码最终审查产物，汇总 review 结论、已接受风险、验证结果、未验证项。
+4. 读取 `docs/reviews/` 代码最终审查产物，必须选择并校验 `基准 == 计划基准` 且 `HEAD == 当前 HEAD` 的记录；缺失或不匹配则返回 `$easy-codex-review`。汇总 review 结论、已接受风险、验证结果、未验证项。
 5. 识别本次工作相关文件；排除无关用户改动。
 6. 生成交付摘要、风险、验证记录、阶段提交列表和 PR 说明。
 7. 通常只提供：只要总结、准备 PR、停止。

@@ -21,7 +21,7 @@ description: 当已有经用户批准的规格说明，需要在实现前编写�
 - 已有用户批准规格，通常在 `docs/specs/`。
 - 规格未批准：返回 `$easy-codex-spec`。
 - 规格必须记录 `主项目根`、`绝对 worktree 路径` 和 `显示路径`；缺失或绝对路径字段是相对路径时，返回 `$easy-codex-spec` 补齐。
-- 用 `realpath` 验证：绝对 worktree 路径必须等于 `<主项目根>/worktrees/<显示路径名>`，必须不是 main worktree，且必须出现在 `git worktree list --porcelain`。
+- 用 `realpath` 验证：绝对 worktree 路径必须等于 `<主项目根>/<显示路径>`，必须不是 main worktree，且必须出现在 `git worktree list --porcelain`。
 - 规格必须记录 `基准: <main HEAD SHA>`、`规格批准记录`、`审核状态`、`下一阶段许可`；缺失则返回 `$easy-codex-spec` 补齐。
 - 计划必须继承规格 `基准`，禁止改写。
 - 多独立子系统：拆成多个可独立交付/验证的计划。
