@@ -149,6 +149,7 @@ const implementerPrompt = readText("skills/executing-plans/prompts/implementer.m
 const specReviewerPrompt = readText("skills/executing-plans/prompts/spec-reviewer.md");
 const codeQualityReviewerPrompt = readText("skills/executing-plans/prompts/code-quality-reviewer.md");
 const integrationPreReviewerPrompt = readText("skills/executing-plans/prompts/integration-pre-reviewer.md");
+const installScript = readText("scripts/install.sh");
 
 assertIncludes(specSkill, "从规格阶段开始必须使用 git worktree", "spec: worktree gate missing");
 assertIncludes(specSkill, "推荐 2-3 个安全的 worktree name", "spec: worktree name recommendation missing");
@@ -178,10 +179,12 @@ assertIncludes(specSkill, "非阻塞建议不得阻止进入下一阶段", "spec
 assertIncludes(specSkill, "格式、字段、明显缺漏由控制器自动修正", "spec: automatic obvious fix rule missing");
 assertIncludes(specSkill, "规格阶段的子代理只用于规格文档审核/修正", "spec: document subagent boundary missing");
 assertIncludes(specSkill, "不得跨阶段保留或复用", "spec: no cross-stage document subagent reuse missing");
+assertIncludes(specSkill, "选择进入实现计划前", "spec: approval handoff writeback missing");
+assertIncludes(specSkill, "允许进入 `$easy-codex-writing-plans`", "spec: next-stage permission value missing");
 
 assertIncludes(writingPlansSkill, "绝对 worktree 路径", "writing-plans: absolute worktree path missing");
 assertIncludes(writingPlansSkill, "相对路径", "writing-plans: relative path blocker missing");
-assertIncludes(writingPlansSkill, "<主项目根>/worktrees/<显示路径名>", "writing-plans: canonical worktree path check missing");
+assertIncludes(writingPlansSkill, "<主项目根>/<显示路径>", "writing-plans: canonical worktree path check missing");
 assertIncludes(writingPlansSkill, "必须不是 main worktree", "writing-plans: main worktree exclusion missing");
 assertIncludes(writingPlansSkill, "禁止在 main worktree 写入", "writing-plans: main worktree write ban missing");
 assertIncludes(writingPlansSkill, "## 阶段 1", "writing-plans: phase template missing");
@@ -206,10 +209,12 @@ assertIncludes(writingPlansSkill, "不得跨阶段保留或复用", "writing-pla
 
 assertIncludes(executingPlansSkill, "绝对 worktree 路径", "executing-plans: absolute worktree path gate missing");
 assertIncludes(executingPlansSkill, "相对路径直接阻塞", "executing-plans: relative path blocker missing");
-assertIncludes(executingPlansSkill, "<主项目根>/worktrees/<显示路径名>", "executing-plans: canonical worktree path check missing");
+assertIncludes(executingPlansSkill, "<主项目根>/<显示路径>", "executing-plans: canonical worktree path check missing");
+assertNotIncludes(executingPlansSkill, "<主项目根>/worktrees/<显示路径名>", "executing-plans: old duplicated display path check still present");
 assertIncludes(executingPlansSkill, "不是 main worktree", "executing-plans: main worktree exclusion missing");
 assertIncludes(executingPlansSkill, "机械实现，1-2 文件、阶段清楚：`gpt-5.4-mini` + `medium`", "executing-plans: mini default missing");
-assertIncludes(executingPlansSkill, "常规实现，多文件但边界清楚：`gpt-5.5` + `high`", "executing-plans: standard default must use gpt-5.5");
+assertIncludes(executingPlansSkill, "常规实现，多文件但边界清楚：`gpt-5.5` + `medium`", "executing-plans: standard default must use gpt-5.5 medium");
+assertIncludes(executingPlansSkill, "高风险安全、数据、架构审查：`gpt-5.5` + `xhigh`", "executing-plans: high-risk review default must use gpt-5.5 xhigh");
 assert(!executingPlansSkill.includes("`gpt-5.4`"), "executing-plans: gpt-5.4 default should not be used");
 assertIncludes(executingPlansSkill, "每阶段完成后提交一次", "executing-plans: phase commit summary missing");
 assertIncludes(executingPlansSkill, "未提交禁止进入下一阶段", "executing-plans: phase commit gate missing");
@@ -252,9 +257,11 @@ assertIncludes(integrationPreReviewerPrompt, "git diff --stat <基准>..HEAD", "
 assertIncludes(integrationPreReviewerPrompt, "结论：通过 | 需要 follow-up | 阻塞", "integration pre-reviewer: return status missing");
 
 assertIncludes(reviewSkill, "绝对 worktree 路径", "review: absolute worktree path gate missing");
-assertIncludes(reviewSkill, "<主项目根>/worktrees/<显示路径名>", "review: canonical worktree path check missing");
+assertIncludes(reviewSkill, "<主项目根>/<显示路径>", "review: canonical worktree path check missing");
 assertIncludes(reviewSkill, "指向 main worktree 时阻塞", "review: main worktree blocker missing");
 assertIncludes(reviewSkill, "独立只读 review", "review: independent read-only review mode missing");
+assertIncludes(reviewSkill, "计划审查只能更新被审计划的 `流程状态`", "review: plan review write scope missing");
+assertIncludes(reviewSkill, "不改阶段内容、范围、文件结构、验证命令或实现步骤", "review: plan review content edit ban missing");
 assertIncludes(reviewSkill, "git log <基准>..HEAD", "review: committed phase log range missing");
 assertIncludes(reviewSkill, "git diff --stat <基准>..HEAD", "review: committed phase diff stat missing");
 assertIncludes(reviewSkill, "git diff <基准>..HEAD", "review: committed phase diff missing");
@@ -265,9 +272,12 @@ assertIncludes(reviewSkill, "未提交/未跟踪遗漏", "review: uncommitted/un
 assertIncludes(reviewSkill, "提交范围、未提交 diff、暂存 diff、未跟踪文件都为空", "review: no-implementation-diff condition missing");
 assertIncludes(reviewSkill, "docs/reviews/YYYY-MM-DD-<slug>.md", "review: review artifact path missing");
 assertIncludes(reviewSkill, "基准、HEAD、结论、接受风险和用户选择", "review: review artifact required fields missing");
+assertIncludes(reviewSkill, "计划批准记录`、`审核状态`、`下一阶段许可` 更新为允许执行", "review: plan approval writeback missing");
+assertIncludes(reviewSkill, "代码最终审查无论通过、有 findings、还是用户接受风险", "review: final review artifact always written missing");
+assertIncludes(reviewSkill, "匹配当前 `基准` 和当前 `HEAD`", "review: final review artifact current range missing");
 
 assertIncludes(shipSkill, "绝对 worktree 路径", "ship: absolute worktree path gate missing");
-assertIncludes(shipSkill, "<主项目根>/worktrees/<显示路径名>", "ship: canonical worktree path check missing");
+assertIncludes(shipSkill, "<主项目根>/<显示路径>", "ship: canonical worktree path check missing");
 assertIncludes(shipSkill, "指向 main worktree 时阻塞", "ship: main worktree blocker missing");
 assertIncludes(shipSkill, "git log <基准>..HEAD", "ship: committed phase log range missing");
 assertIncludes(shipSkill, "git diff --stat <基准>..HEAD", "ship: committed phase diff stat missing");
@@ -278,6 +288,8 @@ assertIncludes(shipSkill, "git ls-files --others --exclude-standard", "ship: unt
 assertIncludes(shipSkill, "未提交/未跟踪遗漏", "ship: uncommitted/untracked check missing");
 assertIncludes(shipSkill, "必须读取 `docs/reviews/`", "ship: review artifact gate missing");
 assertIncludes(shipSkill, "缺失则返回 `$easy-codex-review`", "ship: missing review artifact blocker missing");
+assertIncludes(shipSkill, "基准 == 计划基准", "ship: review artifact base match missing");
+assertIncludes(shipSkill, "HEAD == 当前 HEAD", "ship: review artifact head match missing");
 assertIncludes(shipSkill, "默认不新增提交", "ship: no-default-commit rule missing");
 assertIncludes(shipSkill, "提交未提交改动", "ship: conditional uncommitted-change commit option missing");
 assertIncludes(shipSkill, "所属阶段", "ship: uncommitted change phase explanation missing");
@@ -286,6 +298,10 @@ assertNotIncludes(shipSkill, "通常只提供：只要总结、准备提交", "s
 
 assertIncludes(usingSkill, "绝对 worktree 路径", "using-easy-codex: worktree routing constraint missing");
 assertIncludes(usingSkill, "禁止在 main worktree 写入", "using-easy-codex: main worktree write ban missing");
+
+const validateIndex = installScript.indexOf("npm run validate");
+const copyIndex = installScript.indexOf("for skill_dir in");
+assert(validateIndex !== -1 && copyIndex !== -1 && validateIndex < copyIndex, "install: validation must happen before copying skills");
 
 if (errors.length > 0) {
   console.error("Easy Codex validation failed:");

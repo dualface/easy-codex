@@ -88,6 +88,12 @@ main() {
     exit 1
   fi
 
+  log "validating skill pack: npm run validate"
+  (
+    cd "$REPO_ROOT"
+    npm run validate
+  )
+
   ensure_dir "$CODEX_SKILLS_DIR"
   remove_stale_skill_targets
 
@@ -103,12 +109,6 @@ main() {
     printf 'error: no skill directories found under skills/\n' >&2
     exit 1
   fi
-
-  log "validating skill pack: npm run validate"
-  (
-    cd "$REPO_ROOT"
-    npm run validate
-  )
 
   cat <<EOF
 install complete
