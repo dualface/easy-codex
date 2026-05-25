@@ -32,7 +32,7 @@ Easy Codex 是一组面向仓库任务的 Codex 技能。它把模糊需求拆�
 推荐在 Codex 中用 `$skill-installer` 安装。给它这个仓库地址或本仓库路径，让它安装 Easy Codex 技能包。
 
 ```text
-$skill-installer
+$skill-installer https://github.com/dualface/easy-code
 ```
 
 安装或更新后，重启 Codex，让新技能重新加载。
