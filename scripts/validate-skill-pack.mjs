@@ -174,8 +174,7 @@ assertIncludes(specSkill, "脏 worktree", "spec: dirty worktree choice rule miss
 assertIncludes(specSkill, "规格审核子代理用完就关闭", "spec: review subagent close rule missing");
 assertIncludes(specSkill, "读完结果必须立即 `close_agent`", "spec: close_agent call rule missing");
 assertIncludes(specSkill, "派审前先按自检清单补齐常见缺口", "spec: pre-review self-check rule missing");
-assertIncludes(specSkill, "只有会导致不同实现、无法验证完成、违反门禁、数据或兼容风险未定义的问题才算阻塞", "spec: blocking threshold rule missing");
-assertIncludes(specSkill, "非阻塞建议不得阻止进入下一阶段", "spec: non-blocking suggestion rule missing");
+assertIncludes(specSkill, "不要把规格审成完整设计", "spec: anti-overaudit rule missing");
 assertIncludes(specSkill, "格式、字段、明显缺漏由控制器自动修正", "spec: automatic obvious fix rule missing");
 assertIncludes(specSkill, "规格阶段的子代理只用于规格文档审核/修正", "spec: document subagent boundary missing");
 assertIncludes(specSkill, "不得跨阶段保留或复用", "spec: no cross-stage document subagent reuse missing");
@@ -201,11 +200,20 @@ assertIncludes(writingPlansSkill, "选择开始实现前", "writing-plans: imple
 assertIncludes(writingPlansSkill, "计划审核子代理用完就关闭", "writing-plans: review subagent close rule missing");
 assertIncludes(writingPlansSkill, "读完结果必须立即 `close_agent`", "writing-plans: close_agent call rule missing");
 assertIncludes(writingPlansSkill, "派审前先按自检清单补齐常见缺口", "writing-plans: pre-review self-check rule missing");
-assertIncludes(writingPlansSkill, "只有会导致不同实现、无法验证完成、违反门禁、数据或兼容风险未定义的问题才算阻塞", "writing-plans: blocking threshold rule missing");
-assertIncludes(writingPlansSkill, "非阻塞建议不得阻止进入下一阶段", "writing-plans: non-blocking suggestion rule missing");
+assertIncludes(writingPlansSkill, "不要把计划审成完整实现设计", "writing-plans: anti-overaudit rule missing");
 assertIncludes(writingPlansSkill, "格式、字段、明显缺漏由控制器自动修正", "writing-plans: automatic obvious fix rule missing");
 assertIncludes(writingPlansSkill, "计划阶段的子代理只用于计划文档审核/修正", "writing-plans: document subagent boundary missing");
 assertIncludes(writingPlansSkill, "不得跨阶段保留或复用", "writing-plans: no cross-stage document subagent reuse missing");
+
+for (const [skillName, skillText] of [
+  ["spec", specSkill],
+  ["writing-plans", writingPlansSkill],
+]) {
+  assertIncludes(skillText, "默认不阻塞，举证才阻塞", `${skillName}: blocking threshold default rule missing`);
+  assertIncludes(skillText, "未发现明确阻塞问题时，结论必须为 `通过`", `${skillName}: pass-without-explicit-blocker rule missing`);
+  assertIncludes(skillText, "不能说明具体失败模式时，降级为非阻塞建议", `${skillName}: concrete failure mode rule missing`);
+  assertIncludes(skillText, "非阻塞建议不得阻止进入下一阶段", `${skillName}: non-blocking suggestion rule missing`);
+}
 
 assertIncludes(executingPlansSkill, "绝对 worktree 路径", "executing-plans: absolute worktree path gate missing");
 assertIncludes(executingPlansSkill, "相对路径直接阻塞", "executing-plans: relative path blocker missing");
